@@ -77,6 +77,7 @@ INT_PTR CALLBACK DlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             GetDlgItemText(hDlg, IDC_SRC, data->src, MAX_PATH);
             GetDlgItemText(hDlg, IDC_DST, data->dst, MAX_PATH);
 
+            // Боровской: если копировать в обработчике кнопки, Stop не сработает, пока не обработано это сообщение -> отдельный поток
             HANDLE hThread = CreateThread(NULL, 0, CopyThread, data, 0, NULL);
             if (!hThread) {
                 delete data;
@@ -234,6 +235,7 @@ BOOL CopyFolder(ThreadData* data, LPCTSTR src, LPCTSTR dst)
                 data->failed++;
                 continue;
             }
+            // Боровской (16.12): в папке могут быть папки, в них снова файлы - только файлы без папок это частный случай
             if (!CopyFolder(data, from, to)) {
                 go = FALSE;
                 break;
@@ -254,7 +256,7 @@ BOOL CopyFolder(ThreadData* data, LPCTSTR src, LPCTSTR dst)
             data->existed++;
             continue;
         }
-        DeleteFile(to);
+        DeleteFile(to);   // Боровской: файл, прокопированный частично, удалить
         if (err == ERROR_REQUEST_ABORTED) {
             go = FALSE;
             break;

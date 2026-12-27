@@ -19,6 +19,8 @@ namespace Lab1_DBRestore
             if (File.Exists(tempPath))
                 File.Delete(tempPath);
 
+            // Боровской: DAO и ADO (ADODB) ставятся вместе с Office, Access не нужен; задача решается парой строк через их метод.
+            // Окон нет, путь прямо в коде: утилиту ставят в планировщик заданий и запускают, когда в фирме никого нет.
             DBEngine engine = new DBEngine();
 
             try

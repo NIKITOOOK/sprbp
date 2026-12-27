@@ -7,6 +7,8 @@ namespace Lab2_CalcDateLocale
     // Названия дней и месяцев берем у Windows через CultureInfo (региональные настройки системы):
     // CultureInfo.CurrentCulture.DateTimeFormat, методы GetDayName и GetMonthName
     // CurrentCulture задаётся один раз при создании потока (Win32 GetUserDefaultLCID) и дальше хранится,
+    // Боровской: на C++ эта задача - много кода, на C# - несколько строк: правильно подобранный инструмент.
+    // Культуру не задаём, берётся по умолчанию; после смены языка системы приложение надо перезапустить.
     public partial class MainForm : Form
     {
         public MainForm()

@@ -81,7 +81,7 @@ typedef union _ULARGE_INTEGER {
             int days, dow;
 
             days = (int)GetDlgItemInt(dlg, IDC_EDIT_DAYS, &ok, TRUE);
-            if (!ok)
+            if (!ok)   // Боровской: ввели буквы - считаем 0 и сообщений "неверное число" не выводим
                 days = 0;
 
             GetLocalTime(&now);
