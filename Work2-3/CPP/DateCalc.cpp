@@ -15,7 +15,7 @@ static WCHAR g_buf[50];
 // Разные языки, только 6 как наш с подежами срези 200+ 
 static BOOL CALLBACK OnCalendarString(LPWSTR str)//на вход день неделеи на выход имя
 {
-    return lstrcpynW(g_buf, str, 100) == NULL;
+    return lstrcpynW(g_buf, str, 100) == NULL; // буфер g_buf на 50 символов, а копируем до 100: длинное название вылезет за буфер
 }
 
 // Название дня недели или месяца на языке системы (региональные настройки Windows).
